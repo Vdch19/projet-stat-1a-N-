@@ -3,4 +3,5 @@
 Projet statistique de première année
 
 ## Présentation
-Analyser les résultats PISA 2022 et en tirer des infromations sur l'absentéisme
+
+Analyser les résultats PISA 2022 et en tirer des informations sur l'absentéisme
