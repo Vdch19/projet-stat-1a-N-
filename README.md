@@ -6,8 +6,6 @@ Projet statistique de première année
 
 Analyser les résultats PISA 2022 et en tirer des informations sur l'absentéisme
 
-%% Premère étape
+### Première étape
 
-Considérer uniquement les variables du pays France.
-Faire le choix des variables qui sont intéressantes pour l'absentéisme.
-En faire un résumé statistique.
+Considérer uniquement les variables du pays France. Faire le choix des variables qui sont intéressantes pour l'absentéisme. En faire un résumé statistique.
