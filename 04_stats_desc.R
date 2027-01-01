@@ -3,6 +3,27 @@ pisa_fr <- pisa %>% filter(CNT == "FRA")
 
 summary(pisa_fr)
 
+abs_3 <- pisa_fr$MISSSC
+summary(abs_3)
+str(abs_3)
+sum(is.na(abs_3))  # 153 sur 6770
+sum(abs_3==1,na.rm=TRUE)  # 766 oui 
+(sum(abs_3==1,na.rm=TRUE)/6770)*100 # 11,31%
+sum(abs_3==0,na.rm=TRUE)  # 5851 non 
+(sum(abs_3==0,na.rm=TRUE)/6770)*100 # 86,42%
+# Le mode est donc NON 
+library(ggplot2)
+library(haven)
+z <- factor(zap_labels(abs_3),exclude=NULL)
+ggplot(data.frame(z),aes(z)) + geom_bar() +
+  geom_text(stat = "count",aes(label = after_stat(count)), vjust = -0.5) +
+  labs(
+    title = "Absentéisme de plus de 3 mois (France)",
+    x = "Réponses",
+    y = "Nombre d'élèves")
+# fait diagramme des réponses
+
+
 abs_insec <- pisa_fr$ST261Q09JA
 summary(abs_insec)
 str(abs_insec)
@@ -16,7 +37,12 @@ class(abs_insec)
 library(ggplot2)
 library(haven)
 x <- factor(zap_labels(abs_insec),exclude=NULL)
-ggplot(data.frame(x),aes(x)) + geom_bar() + geom_text(stat = "count", aes(label = after_stat(count)), vjust = -0.5) 
+ggplot(data.frame(x),aes(x)) + geom_bar() +
+  geom_text(stat = "count", aes(label = after_stat(count)), vjust = -0.5) +
+  labs(
+    title = "Absentéisme de plus de 3 mois pour cause d'insécurité (France)",
+    x = "Réponses",
+    y = "Nombre d'élèves")
 # fait diagramme des réponses
 
 
@@ -38,7 +64,32 @@ sum(abs_prix==2,na.rm=TRUE)  # 502 non
 library(ggplot2)
 library(haven)
 y <- factor(zap_labels(abs_prix),exclude=NULL)
-ggplot(data.frame(y),aes(y)) + geom_bar() + geom_text(stat = "count",aes(label = after_stat(count)), vjust = -0.5) 
+ggplot(data.frame(y),aes(y)) + geom_bar() +
+  geom_text(stat = "count",aes(label = after_stat(count)), vjust = -0.5) +
+  labs(
+    title = "Absentéisme de plus de 3 mois car coûts scolaires trop élevés (France)",
+    x = "Réponses",
+    y = "Nombre d'élèves")
+# fait diagramme des réponses
+
+abs_malade <- pisa_fr$ST261Q08JA
+summary(abs_malade)
+str(abs_malade)
+sum(is.na(abs_malade))  # 6118 sur 6770
+sum(abs_malade==1,na.rm=TRUE)  # 487 oui 
+(sum(abs_malade==1,na.rm=TRUE)/6770)*100 # 7,19%
+sum(abs_malade==2,na.rm=TRUE)  # 165 non 
+(sum(abs_malade==2,na.rm=TRUE)/6770)*100 # 2,44%
+# Le mode est NA donc incomplétude importante
+library(ggplot2)
+library(haven)
+t <- factor(zap_labels(abs_malade),exclude=NULL)
+ggplot(data.frame(t),aes(t)) + geom_bar() +
+  geom_text(stat = "count",aes(label = after_stat(count)), vjust = -0.5)+
+  labs(
+    title = "Absentéisme de plus de 3 mois pour cause de maladies (France)",
+    x = "Réponses",
+    y = "Nombre d'élèves")
 # fait diagramme des réponses
 
 bullied <- pisa_fr$BULLIED
@@ -50,3 +101,4 @@ sum(bullied<0,na.rm=TRUE) # 3773 sur 6770
 sum(bullied=0,na.rm=TRUE) # 0
 sum(bullied>0,na.rm=TRUE) # 2687 sur 6770
 (sum(bullied>0,na.rm=TRUE)/6770)*100 # 39,7% sont plus exposés
+
