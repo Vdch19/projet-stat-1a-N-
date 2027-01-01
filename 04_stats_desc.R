@@ -49,4 +49,4 @@ sum(bullied<0,na.rm=TRUE) # 3773 sur 6770
 (sum(bullied<0,na.rm=TRUE)/6770)*100 # 55%  sont moins exposés que la moyenne
 sum(bullied=0,na.rm=TRUE) # 0
 sum(bullied>0,na.rm=TRUE) # 2687 sur 6770
-(sum(bullied>0,na.rm=TRUE)/6770)*100 # 39,7% sont plus éxposés
+(sum(bullied>0,na.rm=TRUE)/6770)*100 # 39,7% sont plus exposés
