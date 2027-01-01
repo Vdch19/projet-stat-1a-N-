@@ -11,6 +11,7 @@ sum(abs_3==1,na.rm=TRUE)  # 766 oui
 (sum(abs_3==1,na.rm=TRUE)/6770)*100 # 11,31%
 sum(abs_3==0,na.rm=TRUE)  # 5851 non 
 (sum(abs_3==0,na.rm=TRUE)/6770)*100 # 86,42%
+var(abs_3,na.rm=TRUE)  #0,10
 # Le mode est donc NON 
 library(ggplot2)
 library(haven)
@@ -33,6 +34,7 @@ sum(abs_insec==1,na.rm=TRUE)  # 124 oui
 sum(abs_insec==2,na.rm=TRUE)  # 434 non 
 (sum(abs_insec==2,na.rm=TRUE)/6770)*100 # 6,41%
 # Le mode est NA donc incomplétude importante
+var(abs_insec,na.rm=TRUE)    #0,17
 class(abs_insec)
 library(ggplot2)
 library(haven)
@@ -61,6 +63,7 @@ sum(abs_prix==1,na.rm=TRUE)  # 40 oui
 sum(abs_prix==2,na.rm=TRUE)  # 502 non 
 (sum(abs_prix==2,na.rm=TRUE)/6770)*100 # 7,41%
 # Le mode est NA donc incomplétude importante
+var(abs_prix,na.rm=TRUE)  # 0,07
 library(ggplot2)
 library(haven)
 y <- factor(zap_labels(abs_prix),exclude=NULL)
@@ -81,6 +84,7 @@ sum(abs_malade==1,na.rm=TRUE)  # 487 oui
 sum(abs_malade==2,na.rm=TRUE)  # 165 non 
 (sum(abs_malade==2,na.rm=TRUE)/6770)*100 # 2,44%
 # Le mode est NA donc incomplétude importante
+var(abs_3,na.rm=TRUE) # 0,10
 library(ggplot2)
 library(haven)
 t <- factor(zap_labels(abs_malade),exclude=NULL)
@@ -101,4 +105,3 @@ sum(bullied<0,na.rm=TRUE) # 3773 sur 6770
 sum(bullied=0,na.rm=TRUE) # 0
 sum(bullied>0,na.rm=TRUE) # 2687 sur 6770
 (sum(bullied>0,na.rm=TRUE)/6770)*100 # 39,7% sont plus exposés
-
